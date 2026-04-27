@@ -227,6 +227,406 @@
         },
         "title": "System Style"
       }
+    },
+    {
+      "title": "Clear all data",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (n) DETACH DELETE n"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Clear graph by id",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (v:Node {graph_id: $graph_id}) DETACH DELETE v"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Export vertices",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (v:Node {graph_id: $graph_id}) RETURN id(v) AS id, v.t AS t, v.phase AS phase"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Export edges",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (source:Node {graph_id: $graph_id})-[r:Wire]->(target:Node {graph_id: $graph_id}) RETURN id(source) AS source_id, id(target) AS target_id, r.t AS t"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Export input vertices",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (v:Node:Input {graph_id: $graph_id}) RETURN id(v) AS id"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Export output vertices",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (v:Node:Output {graph_id: $graph_id}) RETURN id(v) AS id"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Create node id index",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "CREATE INDEX ON :Node(id);"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Create node type index",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "CREATE INDEX ON :Node(t);"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Create wire id index",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "CREATE EDGE INDEX ON :Wire(id);"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Create wire type index",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "CREATE EDGE INDEX ON :Wire(t);"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Clear existing graph",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (v) DETACH DELETE v"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Import batch create vertices",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "UNWIND $vertices AS vertex CREATE (v:Node) SET v = vertex"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Import batch mark input vertices",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "UNWIND $input_ids AS input_id MATCH (v:Node {graph_id: $graph_id, id: input_id}) SET v:Input"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Import batch mark output vertices",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "UNWIND $output_ids AS output_id MATCH (v:Node {graph_id: $graph_id, id: output_id}) SET v:Output"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Import batch create edges",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "UNWIND $edges AS edge MATCH (source:Node {graph_id: $graph_id, id: edge.source_id}) MATCH (target:Node {graph_id: $graph_id, id: edge.target_id}) CREATE (source)-[r:Wire {t: edge.t, graph_id: edge.graph_id}]->(target)"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Graph signature",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (n:Node {graph_id: $graph_id}) OPTIONAL MATCH (n)-[r:Wire]-() WITH count(DISTINCT n) AS nodes, count(DISTINCT r) AS edges RETURN nodes AS nodes, edges AS edges"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Boundary degree violations",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (b:Node {graph_id: $graph_id, t: 0}) OPTIONAL MATCH (b)-[r:Wire]-() WITH b, count(r) AS deg RETURN sum(CASE WHEN deg = 1 THEN 0 ELSE 1 END) AS bad"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Ensure boundary neighbors",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (b:Node {graph_id: $graph_id, t: 0}) WHERE NOT (b)-[:Wire]-() CREATE (z:Node {graph_id: $graph_id, t: 1, phase: 0.0}) CREATE (b)-[:Wire {t: 1, graph_id: $graph_id}]->(z) RETURN count(b) AS repaired"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Reindex node ids",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (n:Node {graph_id: $graph_id}) WITH n ORDER BY id(n) WITH collect(n) AS nodes UNWIND CASE WHEN size(nodes) = 0 THEN [] ELSE range(0, size(nodes)-1) END AS idx WITH nodes[idx] AS n, idx SET n.id = idx RETURN count(n) AS reassigned"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Spider fusion canonical",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (u:Node)-[e:Wire]-(v:Node) WHERE u.graph_id = $graph_id AND v.graph_id = $graph_id AND id(u) < id(v) AND u.t IN [1, 2] AND v.t IN [1, 2] AND ((e.t = 1 AND u.t = v.t) OR (e.t = 2 AND u.t <> v.t)) WITH u, v ORDER BY u.id, v.id LIMIT 1 OPTIONAL MATCH (v)-[ev:Wire]-(nv:Node) WHERE nv <> u WITH u, v, collect({node: nv, edge_t: ev.t}) AS v_neighbors SET u.phase = coalesce(toFloat(u.phase), 0.0) + coalesce(toFloat(v.phase), 0.0) DETACH DELETE v WITH u, v_neighbors UNWIND (CASE WHEN size(v_neighbors) = 0 THEN [null] ELSE v_neighbors END) AS vn WITH u, vn.node AS nv, vn.edge_t AS ev_t WHERE nv IS NOT NULL OPTIONAL MATCH (u)-[eu:Wire]-(nv) WITH u, nv, ev_t, eu, CASE WHEN eu IS NOT NULL THEN eu.t ELSE NULL END AS eu_t FOREACH (_ IN CASE WHEN eu IS NULL THEN [1] ELSE [] END | CREATE (u)-[:Wire {t: ev_t, graph_id: $graph_id}]->(nv)) FOREACH (_ IN CASE WHEN eu_t = 2 AND ev_t = 2 THEN [1] ELSE [] END | DELETE eu) FOREACH (_ IN CASE WHEN (eu_t = 1 AND ev_t = 2) OR (eu_t = 2 AND ev_t = 1) THEN [1] ELSE [] END | SET eu.t = 1 SET nv.phase = coalesce(toFloat(nv.phase), 0.0) + 1.0) RETURN 1 AS rewrites_applied"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Remove self loop simplification",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (v:Node)-[r:Wire]-(v) WHERE v.graph_id = $graph_id AND v.t IN [1, 2] WITH v, COLLECT(r) AS loops, sum(CASE r.t WHEN 2 THEN 1 ELSE 0 END) AS had_count SET v.phase = coalesce(v.phase, 0) + CASE WHEN had_count % 2 = 1 THEN 1 ELSE 0 END FOREACH (loop IN loops | DELETE loop) RETURN count(DISTINCT v) AS rewrites_applied"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Local complementation guarded",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (center:Node) WHERE center.graph_id = $graph_id AND center.t = 1 AND (center.phase = 0.5 OR center.phase = -0.5 OR center.phase = 1.5) OPTIONAL MATCH (center)-[bad_edge]-(bad_neighbor) WHERE NOT (bad_neighbor.t = 1 AND bad_edge.t = 2) OR degree(bad_neighbor) = 1 WITH center, count(bad_neighbor) AS bad_connections WHERE bad_connections = 0 MATCH (center)-[w:Wire {t:2}]-(nbr:Node {t:1}) WITH center, collect(distinct nbr) AS neighbors WHERE size(neighbors) > 0 AND degree(center) = size(neighbors) WITH center, neighbors ORDER BY center.id LIMIT 1 FOREACH (n IN neighbors | SET n.phase = coalesce(toFloat(n.phase), 0.0) - coalesce(toFloat(center.phase), 0.0)) WITH center, neighbors DETACH DELETE center WITH neighbors WHERE size(neighbors) >= 2 UNWIND range(0, size(neighbors)-2) AS i UNWIND range(i+1, size(neighbors)-1) AS j WITH neighbors[i] AS n1, neighbors[j] AS n2 OPTIONAL MATCH (n1)-[e:Wire]-(n2) WITH n1, n2, e, CASE WHEN e IS NOT NULL THEN e.t ELSE NULL END AS et FOREACH (_ IN CASE WHEN et IS NULL THEN [1] ELSE [] END | CREATE (n1)-[:Wire {t: 2, graph_id: $graph_id}]->(n2)) FOREACH (_ IN CASE WHEN et = 2 THEN [1] ELSE [] END | DELETE e) FOREACH (_ IN CASE WHEN et = 1 THEN [1] ELSE [] END | SET n1.phase = coalesce(toFloat(n1.phase), 0.0) + 1.0) RETURN 1 AS count"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Remove isolated and dangling pairs",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (n:Node {graph_id: $graph_id})-[r:Wire]-(m:Node {graph_id: $graph_id}) WHERE id(n) < id(m) AND degree(n) = 1 AND degree(m) = 1 AND coalesce(n.t, -1) <> 0 AND coalesce(m.t, -1) <> 0 DETACH DELETE n, m WITH count(*) AS deleted_pairs MATCH (v:Node {graph_id: $graph_id}) WHERE degree(v) = 0 AND coalesce(v.t, -1) <> 0 DELETE v RETURN deleted_pairs + count(v) AS removed"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Supplementarity type 1",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (v:Node {graph_id: $graph_id, t: 1}), (w:Node {graph_id: $graph_id, t: 1}) WHERE id(v) < id(w) AND NOT (v)-[:Wire]-(w) AND abs((v.phase * 2) - round(v.phase * 2)) > 1e-5 AND abs((w.phase * 2) - round(w.phase * 2)) > 1e-5 AND size((v)-[:Wire]-()) = size((w)-[:Wire]-()) AND size([(v)-[:Wire]-(n) WHERE NOT (n)-[:Wire]-(w) | 1]) = 0 WITH v, w WITH v, w, v.phase + w.phase AS s, v.phase - w.phase AS d WITH v, w, (abs(s - round(s)) < 1e-5 AND toInteger(round(s)) % 2 <> 0) AS sum_odd, (abs(d - round(d)) < 1e-5 AND toInteger(round(d)) % 2 <> 0) AS diff_odd WHERE sum_odd OR diff_odd OPTIONAL MATCH (v)-[:Wire]-(n) FOREACH (_ IN CASE WHEN sum_odd THEN [1] ELSE [] END | SET n.phase = coalesce(n.phase, 0.0) + 1.0) DETACH DELETE v, w RETURN count(*) as c"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
+    },
+    {
+      "title": "Supplementarity type 2",
+      "description": "",
+      "query": {
+        "code": {
+          "value": "MATCH (v:Node {graph_id: $graph_id, t: 1}), (w:Node {graph_id: $graph_id, t: 1}) WHERE id(v) < id(w) AND (v)-[:Wire]-(w) AND abs((v.phase * 2) - round(v.phase * 2)) > 1e-5 AND abs((w.phase * 2) - round(w.phase * 2)) > 1e-5 AND size((v)-[:Wire]-()) = size((w)-[:Wire]-()) AND size([(v)-[:Wire]-(n) WHERE n <> w AND NOT (n)-[:Wire]-(w) | 1]) = 0 WITH v, w WITH v, w, v.phase + w.phase AS s, v.phase - w.phase AS d WITH v, w, (abs(s - round(s)) < 1e-5 AND toInteger(round(s)) % 2 = 0) AS sum_even, (abs(d - round(d)) < 1e-5 AND toInteger(round(d)) % 2 <> 0) AS diff_odd WHERE sum_even OR diff_odd OPTIONAL MATCH (v)-[:Wire]-(n) WHERE n <> w FOREACH (_ IN CASE WHEN sum_even THEN [1] ELSE [] END | SET n.phase = coalesce(n.phase, 0.0) + 1.0) DETACH DELETE v, w RETURN count(*) as c"
+        },
+        "params": {}
+      },
+      "style": {
+        "code": {
+          "value": ""
+        },
+        "title": "System Style"
+      }
     }
   ]
 }

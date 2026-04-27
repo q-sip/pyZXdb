@@ -96,14 +96,22 @@ class ZXdb:
     def __exit__(self, exc_type, exc_val, exc_tb):
         self.close()
 
+    def _get_query(self, title: str, prefer_main: bool = False) -> str:
+        """Return Cypher text for a named query loaded from JSON collections."""
+        if prefer_main and title in self.main_rewrite_rule_queries:
+            return str(self.main_rewrite_rule_queries[title]["query"]["code"]["value"])
+        if title in self.basic_rewrite_rule_queries:
+            return str(self.basic_rewrite_rule_queries[title]["query"]["code"]["value"])
+        if title in self.main_rewrite_rule_queries:
+            return str(self.main_rewrite_rule_queries[title]["query"]["code"]["value"])
+        raise KeyError(f"Query title not found in loaded collections: {title}")
+
     def clear_all_data(self) -> None:
         """Clear all data from db"""
         with self.driver.session() as session:
 
             def clear_graph(tx):
-                tx.run("""
-                    MATCH (n) DETACH DELETE n
-                """, graph_id=self.graph_id)
+                tx.run(self._get_query("Clear all data"), graph_id=self.graph_id)
                 
                 return True
 
@@ -121,10 +129,7 @@ class ZXdb:
         with self.driver.session() as session:
 
             def clear_graph(tx):
-                tx.run("""
-                    MATCH (v:Node {graph_id: $graph_id})
-                    DETACH DELETE v
-                """, graph_id=self.graph_id)
+                tx.run(self._get_query("Clear graph by id"), graph_id=self.graph_id)
                 
                 return True
 
@@ -144,27 +149,10 @@ class ZXdb:
         with self.driver.session() as session:
 
             def fetch_graph_data(tx):
-                vertices_query = """
-                    MATCH (v:Node {graph_id: $graph_id})
-                    RETURN id(v) AS id, v.t AS t, v.phase AS phase
-                """
-                edges_query = """
-                    MATCH (source:Node {graph_id: $graph_id})-[r:Wire]->(target:Node {graph_id: $graph_id})
-                    RETURN id(source) AS source_id, id(target) AS target_id, r.t AS t
-                """
-                input_vertices_query = """
-                    MATCH (v:Node:Input {graph_id: $graph_id})
-                    RETURN id(v) AS id
-                """
-                output_vertices_query = """
-                    MATCH (v:Node:Output {graph_id: $graph_id})
-                    RETURN id(v) AS id
-                """
-
-                vertices = tx.run(vertices_query, graph_id=self.graph_id).data()
-                edges = tx.run(edges_query, graph_id=self.graph_id).data()
-                inputs = tx.run(input_vertices_query, graph_id=self.graph_id).data()
-                outputs = tx.run(output_vertices_query, graph_id=self.graph_id).data()
+                vertices = tx.run(self._get_query("Export vertices"), graph_id=self.graph_id).data()
+                edges = tx.run(self._get_query("Export edges"), graph_id=self.graph_id).data()
+                inputs = tx.run(self._get_query("Export input vertices"), graph_id=self.graph_id).data()
+                outputs = tx.run(self._get_query("Export output vertices"), graph_id=self.graph_id).data()
                 return vertices, edges, inputs, outputs
 
             vertices, edges, inputs, outputs = session.execute_read(fetch_graph_data)
@@ -304,19 +292,16 @@ class ZXdb:
             logging.info(f"Metadata saved to {metadata_file}")
             
         with self.driver.session() as session:
-            session.run("CREATE INDEX ON :Node(id);")
-            session.run("CREATE INDEX ON :Node(t);")
-            session.run("CREATE EDGE INDEX ON :Wire(id);")
-            session.run("CREATE EDGE INDEX ON :Wire(t);")
+            session.run(self._get_query("Create node id index"), graph_id=self.graph_id)
+            session.run(self._get_query("Create node type index"), graph_id=self.graph_id)
+            session.run(self._get_query("Create wire id index"), graph_id=self.graph_id)
+            session.run(self._get_query("Create wire type index"), graph_id=self.graph_id)
         
         # Clear existing graph data if requested
         if initialize_empty:
             with self.driver.session() as session:
                 def clear_existing_graph(tx):
-                    tx.run("""
-                        MATCH (v)
-                        DETACH DELETE v
-                    """, graph_id=self.graph_id)
+                    tx.run(self._get_query("Clear existing graph"), graph_id=self.graph_id)
                     
                     return True
                 
@@ -356,11 +341,7 @@ class ZXdb:
                     
                     # Batch create vertices
                     if vertices_batch:
-                        tx.run("""
-                            UNWIND $vertices AS vertex
-                            CREATE (v:Node)
-                            SET v = vertex
-                        """, vertices=vertices_batch)
+                        tx.run(self._get_query("Import batch create vertices"), vertices=vertices_batch)
                         
                     logging.info(f"Vertex batch {i} of {np.ceil(len(vertices) / batch_size)} stored.")
                 
@@ -369,22 +350,14 @@ class ZXdb:
                     inputs = graph_data["inputs"]
                     for i in range(0, len(inputs), batch_size):
                         batch = inputs[i:i+batch_size]
-                        tx.run("""
-                            UNWIND $input_ids AS input_id
-                            MATCH (v:Node {graph_id: $graph_id, id: input_id})
-                            SET v:Input
-                        """, graph_id=self.graph_id, input_ids=batch)
+                        tx.run(self._get_query("Import batch mark input vertices"), graph_id=self.graph_id, input_ids=batch)
                 
                 # Batch mark output vertices with Output label in batches
                 if "outputs" in graph_data and graph_data["outputs"]:
                     outputs = graph_data["outputs"]
                     for i in range(0, len(outputs), batch_size):
                         batch = outputs[i:i+batch_size]
-                        tx.run("""
-                            UNWIND $output_ids AS output_id
-                            MATCH (v:Node {graph_id: $graph_id, id: output_id})
-                            SET v:Output
-                        """, graph_id=self.graph_id, output_ids=batch)
+                        tx.run(self._get_query("Import batch mark output vertices"), graph_id=self.graph_id, output_ids=batch)
                         
             session.execute_write(create_vertices)
             
@@ -409,15 +382,7 @@ class ZXdb:
                     
                     # Batch create edges
                     if edges_batch:
-                        tx.run("""
-                            UNWIND $edges AS edge
-                            MATCH (source:Node {graph_id: $graph_id, id: edge.source_id})
-                            MATCH (target:Node {graph_id: $graph_id, id: edge.target_id})
-                            CREATE (source)-[r:Wire {
-                                t: edge.t,
-                                graph_id: edge.graph_id
-                            }]->(target)
-                        """, edges=edges_batch, graph_id=self.graph_id)
+                        tx.run(self._get_query("Import batch create edges"), edges=edges_batch, graph_id=self.graph_id)
 
                     logging.info(f"Edge batch {i} of {np.ceil(len(edges) / batch_size)} stored.")
                     
@@ -477,13 +442,7 @@ class ZXdb:
 
     def _graph_signature(self) -> Tuple[int, int]:
         """Return a lightweight (node_count, edge_count) signature for this graph."""
-
-        query = """
-        MATCH (n:Node {graph_id: $graph_id})
-        OPTIONAL MATCH (n)-[r:Wire]-()
-        WITH count(DISTINCT n) AS nodes, count(DISTINCT r) AS edges
-        RETURN nodes AS nodes, edges AS edges
-        """
+        query = self._get_query("Graph signature")
 
         with self.driver.session() as session:
             def read_signature(tx):
@@ -499,15 +458,7 @@ class ZXdb:
         """Count boundary vertices whose degree is not exactly 1."""
 
         active_graph_id = self.graph_id if graph_id is None else graph_id
-        rec = tx.run(
-            """
-            MATCH (b:Node {graph_id: $graph_id, t: 0})
-            OPTIONAL MATCH (b)-[r:Wire]-()
-            WITH b, count(r) AS deg
-            RETURN sum(CASE WHEN deg = 1 THEN 0 ELSE 1 END) AS bad
-            """,
-            graph_id=active_graph_id,
-        ).single()
+        rec = tx.run(self._get_query("Boundary degree violations"), graph_id=active_graph_id).single()
         return int(rec["bad"] or 0) if rec is not None else 0
 
 
@@ -518,13 +469,7 @@ class ZXdb:
         boundary has at least one neighbor.
         """
 
-        query = """
-        MATCH (b:Node {graph_id: $graph_id, t: 0})
-        WHERE NOT (b)-[:Wire]-()
-        CREATE (z:Node {graph_id: $graph_id, t: 1, phase: 0.0})
-        CREATE (b)-[:Wire {t: 1, graph_id: $graph_id}]->(z)
-        RETURN count(b) AS repaired
-        """
+        query = self._get_query("Ensure boundary neighbors")
 
         with self.driver.session() as session:
             def apply_repair(tx):
@@ -544,15 +489,7 @@ class ZXdb:
     def _reindex_node_ids(self) -> int:
         """Assign contiguous integer ids to all nodes in this graph namespace."""
 
-        query = """
-        MATCH (n:Node {graph_id: $graph_id})
-        WITH n ORDER BY id(n)
-        WITH collect(n) AS nodes
-        UNWIND CASE WHEN size(nodes) = 0 THEN [] ELSE range(0, size(nodes)-1) END AS idx
-        WITH nodes[idx] AS n, idx
-        SET n.id = idx
-        RETURN count(n) AS reassigned
-        """
+        query = self._get_query("Reindex node ids")
 
         with self.driver.session() as session:
             def apply_reindex(tx):
@@ -660,47 +597,7 @@ class ZXdb:
         Returns:
             Number of spider fusion patterns processed
         """
-        # Use the bounded canonical rewrite (one merge per invocation), scoped to graph_id.
-        # The JSON Spider fusion query can become very expensive on larger DB states.
-        query = """
-        MATCH (u:Node)-[e:Wire]-(v:Node)
-        WHERE u.graph_id = $graph_id AND v.graph_id = $graph_id
-          AND id(u) < id(v)
-          AND u.t IN [1, 2] AND v.t IN [1, 2]
-          AND ((e.t = 1 AND u.t = v.t) OR (e.t = 2 AND u.t <> v.t))
-
-        WITH u, v
-        ORDER BY u.id, v.id
-        LIMIT 1
-
-        OPTIONAL MATCH (v)-[ev:Wire]-(nv:Node)
-        WHERE nv <> u
-        WITH u, v, collect({node: nv, edge_t: ev.t}) AS v_neighbors
-
-        SET u.phase = coalesce(toFloat(u.phase), 0.0) + coalesce(toFloat(v.phase), 0.0)
-        DETACH DELETE v
-
-        WITH u, v_neighbors
-        UNWIND (CASE WHEN size(v_neighbors) = 0 THEN [null] ELSE v_neighbors END) AS vn
-        WITH u, vn.node AS nv, vn.edge_t AS ev_t
-        WHERE nv IS NOT NULL
-
-        OPTIONAL MATCH (u)-[eu:Wire]-(nv)
-        WITH u, nv, ev_t, eu, CASE WHEN eu IS NOT NULL THEN eu.t ELSE NULL END AS eu_t
-
-        FOREACH (_ IN CASE WHEN eu IS NULL THEN [1] ELSE [] END |
-            CREATE (u)-[:Wire {t: ev_t, graph_id: $graph_id}]->(nv)
-        )
-        FOREACH (_ IN CASE WHEN eu_t = 2 AND ev_t = 2 THEN [1] ELSE [] END |
-            DELETE eu
-        )
-        FOREACH (_ IN CASE WHEN (eu_t = 1 AND ev_t = 2) OR (eu_t = 2 AND ev_t = 1) THEN [1] ELSE [] END |
-            SET eu.t = 1
-            SET nv.phase = coalesce(toFloat(nv.phase), 0.0) + 1.0
-        )
-
-        RETURN 1 AS rewrites_applied
-        """
+        query = self._get_query("Spider fusion canonical", prefer_main=True)
 
         with self.driver.session() as session:
             total_patterns = 0
@@ -720,15 +617,7 @@ class ZXdb:
     def remove_self_loop_simp(self) -> int:
         """Remove self-loops on ZX-like nodes; Hadamard self-loops add a pi phase."""
 
-        self_loop_query = """
-        MATCH (v:Node)-[r:Wire]-(v)
-        WHERE v.graph_id = $graph_id AND v.t IN [1, 2]
-        WITH v, COLLECT(r) AS loops,
-             sum(CASE r.t WHEN 2 THEN 1 ELSE 0 END) AS had_count
-        SET v.phase = coalesce(v.phase, 0) + CASE WHEN had_count % 2 = 1 THEN 1 ELSE 0 END
-        FOREACH (loop IN loops | DELETE loop)
-        RETURN count(DISTINCT v) AS rewrites_applied
-        """
+        self_loop_query = self._get_query("Remove self loop simplification")
 
         with self.driver.session() as session:
             def apply_remove_self_loops(tx):
@@ -752,25 +641,10 @@ class ZXdb:
         with self.driver.session() as session:
             active_graph_id = graph_id if graph_id is not None else self.graph_id
 
-            query_two = str(self.main_rewrite_rule_queries["Pivot rule - two interior Pauli spiders"]["query"]["code"]["value"])
-            # Guard against non-canonical matches that can disconnect boundaries.
-            # We only allow pivoting true interior spiders whose non-pivot neighbors
-            # are ZX spiders connected by Hadamard edges and are not degree-1 leaves.
-            query_two = query_two.replace(
-                '  AND b.phase = round(b.phase)',
-                '  AND b.phase = round(b.phase)\n'
-                '  AND size([(a)-[ea:Wire]-(na) WHERE na <> b AND ((ea.t <> 2) OR (coalesce(na.t, -1) <> 1) OR degree(na) = 1) | 1]) = 0\n'
-                '  AND size([(b)-[eb:Wire]-(nb) WHERE nb <> a AND ((eb.t <> 2) OR (coalesce(nb.t, -1) <> 1) OR degree(nb) = 1) | 1]) = 0'
-            )
-            if "WITH a, b, pivot_edge" in query_two and "ORDER BY a.id" not in query_two:
-                query_two = query_two.replace(
-                    "WITH a, b, pivot_edge",
-                    "WITH a, b, pivot_edge\nORDER BY a.id\nLIMIT 1",
-                    1,
-                )
+            query_two = self._get_query("Pivot rule - two interior Pauli spiders", prefer_main=True)
             enable_single_interior_pauli = True
             query_single = (
-                str(self.main_rewrite_rule_queries["Pivot rule - single interior Pauli spider"]["query"]["code"]["value"])
+                self._get_query("Pivot rule - single interior Pauli spider", prefer_main=True)
                 if enable_single_interior_pauli
                 else None
             )
@@ -809,56 +683,7 @@ class ZXdb:
         """
 
         with self.driver.session() as session:
-            # Use the canonical guarded local-complement rule from memgraph_queries.
-            # The JSON variant can match non-interior centers and disconnect boundaries.
-            query = """
-            MATCH (center:Node)
-            WHERE center.graph_id = $graph_id
-              AND center.t = 1
-              AND (center.phase = 0.5 OR center.phase = -0.5 OR center.phase = 1.5)
-
-            // PROTECT GADGETS
-            OPTIONAL MATCH (center)-[bad_edge]-(bad_neighbor)
-            WHERE NOT (bad_neighbor.t = 1 AND bad_edge.t = 2) OR degree(bad_neighbor) = 1
-            WITH center, count(bad_neighbor) AS bad_connections
-            WHERE bad_connections = 0
-
-            MATCH (center)-[w:Wire {t:2}]-(nbr:Node {t:1})
-            WITH center, collect(distinct nbr) AS neighbors
-            WHERE size(neighbors) > 0 AND degree(center) = size(neighbors)
-
-            WITH center, neighbors
-            ORDER BY center.id
-            LIMIT 1
-
-            FOREACH (n IN neighbors |
-                SET n.phase = coalesce(toFloat(n.phase), 0.0) - coalesce(toFloat(center.phase), 0.0)
-            )
-
-            WITH center, neighbors
-            DETACH DELETE center
-
-            WITH neighbors
-            WHERE size(neighbors) >= 2
-            UNWIND range(0, size(neighbors)-2) AS i
-            UNWIND range(i+1, size(neighbors)-1) AS j
-            WITH neighbors[i] AS n1, neighbors[j] AS n2
-
-            OPTIONAL MATCH (n1)-[e:Wire]-(n2)
-            WITH n1, n2, e, CASE WHEN e IS NOT NULL THEN e.t ELSE NULL END AS et
-
-            FOREACH (_ IN CASE WHEN et IS NULL THEN [1] ELSE [] END |
-                CREATE (n1)-[:Wire {t: 2, graph_id: $graph_id}]->(n2)
-            )
-            FOREACH (_ IN CASE WHEN et = 2 THEN [1] ELSE [] END |
-                DELETE e
-            )
-            FOREACH (_ IN CASE WHEN et = 1 THEN [1] ELSE [] END |
-                SET n1.phase = coalesce(toFloat(n1.phase), 0.0) + 1.0
-            )
-
-            RETURN 1 AS count
-            """
+            query = self._get_query("Local complementation guarded", prefer_main=True)
             total_changed = 0
 
             while True:
@@ -1074,19 +899,7 @@ class ZXdb:
             """
             with self.driver.session() as session:
                 def _remove_operations(tx):
-                    tx.run("""
-                        MATCH (n:Node {graph_id: $graph_id})-[r:Wire]-(m:Node {graph_id: $graph_id})
-                                                WHERE id(n) < id(m)
-                                                    AND degree(n) = 1 AND degree(m) = 1
-                                                    AND coalesce(n.t, -1) <> 0 AND coalesce(m.t, -1) <> 0
-                        DETACH DELETE n, m
-                        WITH count(*) AS deleted_pairs
-
-                        MATCH (v:Node {graph_id: $graph_id})
-                                                WHERE degree(v) = 0 AND coalesce(v.t, -1) <> 0
-                        DELETE v
-                        RETURN deleted_pairs + count(v) AS removed;
-                        """, graph_id=self.graph_id)
+                    tx.run(self._get_query("Remove isolated and dangling pairs"), graph_id=self.graph_id)
 
                 session.execute_write(_remove_operations)
 
@@ -1106,27 +919,7 @@ class ZXdb:
                     # 3. Disconnected
                     # 4. Same degree
                     # 5. Same neighbors (inclusion + same degree)
-                    query = """
-                    MATCH (v:Node {graph_id: $graph_id, t: 1}), (w:Node {graph_id: $graph_id, t: 1})
-                    WHERE id(v) < id(w)
-                      AND NOT (v)-[:Wire]-(w)
-                      AND abs((v.phase * 2) - round(v.phase * 2)) > 1e-5
-                      AND abs((w.phase * 2) - round(w.phase * 2)) > 1e-5
-                      AND size((v)-[:Wire]-()) = size((w)-[:Wire]-())
-                      AND size([(v)-[:Wire]-(n) WHERE NOT (n)-[:Wire]-(w) | 1]) = 0
-                    WITH v, w
-                    WITH v, w, v.phase + w.phase AS s, v.phase - w.phase AS d
-                    WITH v, w,
-                         (abs(s - round(s)) < 1e-5 AND toInteger(round(s)) % 2 <> 0) AS sum_odd,
-                         (abs(d - round(d)) < 1e-5 AND toInteger(round(d)) % 2 <> 0) AS diff_odd
-                    WHERE sum_odd OR diff_odd
-                    OPTIONAL MATCH (v)-[:Wire]-(n)
-                    FOREACH (_ IN CASE WHEN sum_odd THEN [1] ELSE [] END | 
-                        SET n.phase = coalesce(n.phase, 0.0) + 1.0
-                    )
-                    DETACH DELETE v, w
-                    RETURN count(*) as c
-                    """
+                    query = self._get_query("Supplementarity type 1")
                     result = tx.run(query, graph_id=self.graph_id)
                     record = result.single()
                     return record["c"] if record else 0
@@ -1141,28 +934,7 @@ class ZXdb:
                     # 3. Connected
                     # 4. Same degree
                     # 5. Same other neighbors
-                    query = """
-                    MATCH (v:Node {graph_id: $graph_id, t: 1}), (w:Node {graph_id: $graph_id, t: 1})
-                    WHERE id(v) < id(w)
-                      AND (v)-[:Wire]-(w)
-                      AND abs((v.phase * 2) - round(v.phase * 2)) > 1e-5
-                      AND abs((w.phase * 2) - round(w.phase * 2)) > 1e-5
-                      AND size((v)-[:Wire]-()) = size((w)-[:Wire]-())
-                      AND size([(v)-[:Wire]-(n) WHERE n <> w AND NOT (n)-[:Wire]-(w) | 1]) = 0
-                    WITH v, w
-                    WITH v, w, v.phase + w.phase AS s, v.phase - w.phase AS d
-                    WITH v, w,
-                         (abs(s - round(s)) < 1e-5 AND toInteger(round(s)) % 2 = 0) AS sum_even,
-                         (abs(d - round(d)) < 1e-5 AND toInteger(round(d)) % 2 <> 0) AS diff_odd
-                    WHERE sum_even OR diff_odd
-                    OPTIONAL MATCH (v)-[:Wire]-(n)
-                    WHERE n <> w
-                    FOREACH (_ IN CASE WHEN sum_even THEN [1] ELSE [] END | 
-                        SET n.phase = coalesce(n.phase, 0.0) + 1.0
-                    )
-                    DETACH DELETE v, w
-                    RETURN count(*) as c
-                    """
+                    query = self._get_query("Supplementarity type 2")
                     result = tx.run(query, graph_id=self.graph_id)
                     record = result.single()
                     return record["c"] if record else 0
