@@ -209,16 +209,16 @@ See `example.py` in the project root.
 
 Example usage:
 
-**1. Install the package** into a fresh virtual environment:
+**1. Install the package** into a fresh virtual environment. `pyzxdb` is not on PyPI, so install it directly from GitHub:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install pyzx-db-addon
+python -m pip install git+https://github.com/q-sip/pyZXdb.git
 ```
 
 **2. Start the database backend(s).** Grab the project's `compose.yaml`
-from the [repo](https://github.com/q-sip/pyzx-/blob/dev/compose.yaml) and,
+from the [repo](https://github.com/q-sip/pyZXdb/blob/add_on_branch/compose.yaml) and,
 in a separate terminal from the same directory, pick a profile:
 
 ```bash

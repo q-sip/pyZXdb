@@ -86,7 +86,7 @@ print(depth)  # e.g. 5
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -147,7 +147,7 @@ print(vs)  # e.g. [0, 1, 2]
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -202,7 +202,7 @@ g.set_qubit(v, 1)
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -257,7 +257,7 @@ print(qubit_value)  # 2
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -352,7 +352,7 @@ g.remove_isolated_vertices()
 - It performs multiple read queries to Neo4j and should be considered a **logical transformation**, not a cheap structural edit.
 - The scalar updates happen purely on the Python side (`self.scalar`) and are not stored in the database.
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -424,7 +424,7 @@ g.close()
 - This method only creates the vertex and reserves the id; it does not set inputs/outputs or edges.
 - Useful when ids must stay stable across graph reconstruction.
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -481,7 +481,7 @@ g.set_outputs(tuple())     # clears outputs
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -539,7 +539,7 @@ print(g.outputs())  # (1, 4)
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -596,7 +596,7 @@ g.set_inputs(tuple())      # clears inputs
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -654,7 +654,7 @@ print(g.inputs())  # (0, 2)
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -724,7 +724,7 @@ g_copy.close()
 - The cloned graph has a new unique `graph_id` and is stored separately in the database.
 - All vertex and edge data is duplicated; modifications to the clone do not affect the original.
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -779,7 +779,7 @@ print(row_value)  # 5
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -834,7 +834,7 @@ g.set_row(v, 5)
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -908,7 +908,7 @@ print(vs)  # [0, 1]
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -967,7 +967,7 @@ print(edge)  # e.g. (0, 1)
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -1027,7 +1027,7 @@ g.add_edges(edges, EdgeType.SIMPLE)
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -1084,7 +1084,7 @@ g.remove_edges(edges)
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -1139,7 +1139,7 @@ print(list(g.vertices()))  # [0, 2, 4]
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -1195,7 +1195,7 @@ print(list(g.vertices()))  # [0, 2]
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)
 
 ---
 
@@ -1254,4 +1254,4 @@ print(g.connected(vertices[0], vertices[1]))  # False
 g.close()
 ```
 
-See source [/pyzx/graph/graph_neo4j.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_neo4j.py)
+See source [/pyzx_db_addon/graph_neo4j.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_neo4j.py)

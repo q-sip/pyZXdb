@@ -1,6 +1,6 @@
 ## Architecture
 
-`pyzx-db-addon` is a drop-in layer on top of [PyZX](https://github.com/Quantomatic/pyzx)
+`pyzxdb` is a drop-in layer on top of [PyZX](https://github.com/Quantomatic/pyzx)
 that replaces PyZX's in-memory graph representation with one backed by a
 graph database. The public API mirrors PyZX's `Graph`, so existing PyZX
 code can run against a database backend with minimal changes.

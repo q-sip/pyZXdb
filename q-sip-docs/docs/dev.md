@@ -7,8 +7,8 @@ dependency groups you need. `test`, `dev`, and `docs` are declared in
 `pyproject.toml`:
 
 ```bash
-git clone https://github.com/q-sip/pyzx-.git
-cd pyzx-
+git clone https://github.com/q-sip/pyZXdb.git
+cd pyZXdb
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[test,dev,docs]"
@@ -21,23 +21,6 @@ python -m pip install -e ".[test,dev,docs]"
 Install only the subset you need, e.g. `pip install -e ".[dev]"` if you
 aren't touching docs or running mutation tests.
 
-### Pre-commit Hooks
-
-**1. Installation (One-time setup)**
-Ensure your virtual environment is active, then install and configure the pre-commit hooks:
-```bash
-python -m pip install pre-commit
-pre-commit install
-```
-
-**2. Committing Changes**
-Standard `git commit` commands will automatically trigger the hooks. To manually bypass the hooks (e.g., to skip `pylint` or tests temporarily), use the `--no-verify` flag:
-```bash
-git commit --no-verify -m "Your commit message"
-```
-
-----
-
 ### Mutation Testing with Mutmut
 
 > **Note:** `mutmut` requires a passing test suite before you can begin.
@@ -45,7 +28,7 @@ git commit --no-verify -m "Your commit message"
 **1. Run Mutation Tests**
 Running `mutmut run` against a large codebase is extremely slow. It is highly recommended to target specific modules instead. For example:
 ```bash
-mutmut run paths_to_mutate=pyzx/graph/graph_neo4j.py
+mutmut run paths_to_mutate=pyzx_db_addon/graph_neo4j.py
 ```
 
 **2. Browse Results**
@@ -72,7 +55,7 @@ You can edit any queries in `.json` files in `zxdb/query_collections/` or `zxdb_
 ### Project structure overview
 
 ```
-pyzx-/
+pyZXdb/
 ├── compose.yaml              # DB services (AGE, Memgraph+Lab, Neo4j+Neodash)
 ├── .env                      # DB URIs / credentials
 ├── pyproject.toml            # Package + deps

@@ -92,7 +92,7 @@ g.close()
 - Invalid integer types raise `ValueError`.
 - This is the single-vertex companion to `add_vertices(amount)`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -157,7 +157,7 @@ g.close()
 - This method only creates the vertex and reserves the id; it does not set inputs/outputs or edges.
 - Useful when ids must stay stable across graph reconstruction.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -208,7 +208,7 @@ vs = g.add_vertices(3)
 print(vs)  # e.g. [0, 1, 2]
 
 ```
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -276,7 +276,7 @@ g.close()
 - Parallel-edge handling may modify phases/scalar or remove an edge depending on types.
 - Result is always returned as canonical edge tuple.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -325,7 +325,7 @@ g.close()
 - Output values are always parsed as integers.
 - Empty graph returns an empty list.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -379,7 +379,7 @@ g.close()
 - For higher-level filtering by endpoints, use `edges(s, t)`.
 - Empty graph returns an empty list.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -442,7 +442,7 @@ g.close()
 - This is a bulk operation; removing many vertices at once is more efficient than removing them one by one.
 - The method is safe to call with an empty list (it's a no-op).
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -509,7 +509,7 @@ g.close()
 - The method is safe to call with an empty iterable (it is a no-op).
 - Only edges are removed. No vertices are deleted.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -562,7 +562,7 @@ g.close()
 - It reflects the current database state of the graph.
 - It is useful for quick sanity checks after graph mutations.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -617,7 +617,7 @@ g.close()
 - It may differ from the actual maximum vertex id in the database if vertices were removed.
 - It is mainly useful for debugging, backend logic, and understanding how fresh ids are assigned.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -681,7 +681,7 @@ g.close()
 - If only one of `s` or `t` is given, the method falls back to counting all edges.
 - This method counts only graph edges (`Wire` relationships), not vertices.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -740,7 +740,7 @@ g.close()
 - Vertices with `row` missing, null, or negative are ignored by this query.
 - `depth()` reflects the current database state each time it is called.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -829,7 +829,7 @@ g.close()
 - For isolated pairs, the scalar contribution depends on both edge type and spider types.
 - Removal happens in bulk at the end, not immediately per vertex.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -885,7 +885,7 @@ g.close()
 - Ordering is determined by query results and should not be relied on as a strict sorted guarantee unless explicitly sorted by caller.
 - Useful as a snapshot of current vertex ids before bulk graph transformations.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -948,7 +948,7 @@ g.close()
 - For all-edge queries, duplicate reverse edge tuples are filtered with `n1.id <= n2.id`.
 - For pair-specific queries, orientation in storage does not matter because matching is undirected.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1007,7 +1007,7 @@ g.close()
 - It does not check whether vertices exist.
 - It does not check whether an actual edge is present in the graph.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1062,7 +1062,7 @@ g.close()
 - This method exists mainly for backend interface consistency across implementations.
 - Use `edge_s()` / `edge_t()` when you specifically need one endpoint.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1115,7 +1115,7 @@ g.close()
 - This is a lightweight tuple helper for interface consistency.
 - Use `edge_t(edge)` to get the second endpoint.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1166,7 +1166,7 @@ g.close()
 - This is a lightweight tuple helper for interface consistency.
 - Use `edge_s(edge)` to get the first endpoint.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1222,7 +1222,7 @@ g.close()
 - It is unaffected by stored edge direction due to undirected matching.
 - If multiple parallel edges existed, any positive count still returns `True`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1279,7 +1279,7 @@ g.close()
 - Returns an empty list when no neighbors exist.
 - Matching is undirected, so stored edge direction does not affect results.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1335,7 +1335,7 @@ g.close()
 - Uses undirected matching, so storage direction does not matter.
 - For isolated vertices, this returns `0`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1390,7 +1390,7 @@ g.close()
 - Unlike `edges()`, this method does not explicitly canonicalize tuple order.
 - Returns an empty list if the vertex has no incident edges.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1454,7 +1454,7 @@ g.close()
 - Missing edge-type property is treated as `SIMPLE`.
 - This method reads one edge at a time; bulk type inspection should use backend-specific batching patterns if needed.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1511,7 +1511,7 @@ g.close()
 - If no matching edge exists, AGE updates zero rows; this method does not raise by itself.
 - Type validation is expected from the `EdgeType` enum passed by caller code.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1575,7 +1575,7 @@ g.close()
 - This dual-read behavior preserves compatibility with older stored graph representations.
 - Return value is always a `VertexType` enum member.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1635,7 +1635,7 @@ g.close()
 - The method returns all currently stored vertices in one query.
 - A single malformed/missing type field causes the whole call to raise `KeyError`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1689,7 +1689,7 @@ g.close()
 - Removing `n.ty` avoids ambiguity between old and new representations.
 - If no matching vertex exists, AGE updates zero rows; this method does not raise by itself.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1745,7 +1745,7 @@ g.close()
 - Invalid stored phase strings are treated as zero.
 - Denominator is bounded using `limit_denominator(10**9)`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1801,7 +1801,7 @@ g.close()
 - Missing/invalid phase values are normalized to zero phase.
 - Conversion uses bounded rational approximation via `limit_denominator(10**9)`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1856,7 +1856,7 @@ g.close()
 - Modulo `2` corresponds to periodicity modulo $2\pi$.
 - If no matching vertex exists, AGE updates zero rows; this method does not raise by itself.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1913,7 +1913,7 @@ g.close()
 - The method preserves non-integer values if the backend stores fractional layout positions.
 - Missing vertex does not raise; it also returns `-1`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -1968,7 +1968,7 @@ g.close()
 - The values describe layout or wire placement, not quantum state values.
 - Non-integer stored positions are preserved as floats.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2020,7 +2020,7 @@ g.close()
 - Integer and non-integer numeric positions are both accepted.
 - If no matching vertex exists, AGE updates zero rows; this method does not raise by itself.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2076,7 +2076,7 @@ g.close()
 - The row index is layout/order metadata, not a quantum state value.
 - Missing vertex does not raise; it also returns `-1`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2131,7 +2131,7 @@ g.close()
 - Row values represent layout/order positions, not quantum state data.
 - Non-integer stored positions are preserved as floats.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2183,7 +2183,7 @@ g.close()
 - Integer and non-integer numeric positions are both accepted.
 - If no matching vertex exists, AGE updates zero rows; this method does not raise by itself.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2240,7 +2240,7 @@ g.close()
 - Order is backend-dependent.
 - Missing vertex does not raise; it returns an empty list.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2306,7 +2306,7 @@ g.close()
 - Explicit `null` values are treated as missing and return `default`.
 - Missing vertex does not raise; it returns `default`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2371,7 +2371,7 @@ g.close()
 - If no matching vertex exists, AGE updates zero rows; this method does not raise by itself.
 - Use `clear_vdata(vertex)` to remove custom vertex data fields in bulk.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2426,7 +2426,7 @@ g.close()
 - Core properties (`phase`, `qubit`, `row`, `ground`) remain available after clear.
 - If no matching vertex exists, AGE updates zero rows; this method does not raise by itself.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2491,7 +2491,7 @@ g.close()
 - JSON-like stored values are parsed into Python values when possible.
 - Missing edge does not raise; it returns `default`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2556,7 +2556,7 @@ g.close()
 - Endpoint order is matched undirected.
 - If no matching edge exists, AGE updates zero rows; this method does not raise by itself.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2611,7 +2611,7 @@ g.close()
 - Endpoint order is matched undirected.
 - If no matching edge exists, AGE updates zero rows; this method does not raise by itself.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2668,7 +2668,7 @@ g.close()
 - Endpoint order is matched undirected.
 - Missing edge does not raise; it returns an empty list.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2729,7 +2729,7 @@ g2.close()
 - Base fields (`id`, `t`, etc.) are copied via dedicated setters, while custom data is copied key-by-key.
 - This is a data clone, not a shared view; later edits do not sync between source and clone.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2772,7 +2772,7 @@ g.close()
 - This is intentionally the final lifecycle method to call for an instance.
 - A best-effort fallback cleanup also exists in `__del__` for cases where explicit close is missed.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2803,7 +2803,7 @@ Best-effort lifecycle safeguard that closes the DB connection during object fina
 - This method is a fallback, not a replacement for explicit `close()`.
 - Explicit `close()` is still recommended for deterministic resource cleanup.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2851,7 +2851,7 @@ g.close()
 - The method is best-effort by design: backend deletion errors are swallowed after rollback.
 - After deletion, this instance should generally be considered disposed for data operations.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2905,7 +2905,7 @@ g.close()
 - This method itself does not wrap execution in try/except.
 - For grouped writes, use `begin_batch()` / `end_batch()` to control commit timing.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -2954,7 +2954,7 @@ g.close()
 - Use `end_batch()` to leave batch mode and commit at outermost depth.
 - Use `rollback_batch()` to discard pending batched writes.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3006,7 +3006,7 @@ g.close()
 - Use matching `begin_batch()` / `end_batch()` calls for predictable commit behavior.
 - Use `rollback_batch()` if batched changes should be discarded.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3055,7 +3055,7 @@ g.close()
 - After rollback, subsequent writes run in normal mode until `begin_batch()` is called again.
 - This method resets batch depth unconditionally.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3106,7 +3106,7 @@ g.close()
 - This getter has no side effects.
 - Use `set_inputs(...)` to update the returned tuple.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3158,7 +3158,7 @@ g.close()
 - Call `set_inputs(...)` whenever reconstruction/import logic defines new boundary inputs.
 - Use `inputs()` to read back the stored tuple.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3208,7 +3208,7 @@ g.close()
 - This getter has no side effects.
 - Use `set_outputs(...)` to update the returned tuple.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3258,7 +3258,7 @@ g.close()
 - Call `set_outputs(...)` whenever reconstruction/import logic defines boundary outputs.
 - Use `outputs()` to read back the stored tuple.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3320,7 +3320,7 @@ g.close()
 - `grounds()` returns all vertices for which `is_ground(v)` is `True`.
 - If the vertex does not exist, AGE updates zero rows; this method does not raise by itself.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3377,7 +3377,7 @@ g.close()
 - `grounds()` internally uses `is_ground(v)` while iterating all vertices.
 - If the vertex does not exist, the default path returns `False`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 ---
 
@@ -3440,7 +3440,7 @@ g.close()
 - It is equivalent to filtering `vertices()` by `is_ground(v)`.
 - Grounded state is set by `set_ground(vertex, flag)`.
 
-See source [/pyzx/graph/graph_AGE.py](https://github.com/q-sip/pyzx-/blob/dev/pyzx/graph/graph_AGE.py)
+See source [/pyzx_db_addon/graph_AGE.py](https://github.com/q-sip/pyZXdb/blob/add_on_branch/pyzx_db_addon/graph_AGE.py)
 
 -----
 
