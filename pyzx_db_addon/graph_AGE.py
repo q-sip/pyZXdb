@@ -80,6 +80,17 @@ class GraphAGE(BaseGraph[VT, ET]):
                 print(f"Error: {e}")
                 self.conn.rollback()
 
+    def verify_db_connection(self) -> bool:
+        """Verifies that the database connection is valid."""
+        try:
+            with self.conn.cursor() as cur:
+                cur.execute("SELECT 1;")
+                cur.fetchone()
+        except Exception as e:
+            print(f"Connection failed, e:\n{e}", end='\n')
+            return False
+        return True
+
     def _prepare_session(self) -> None:
         """Prepare AGE session once per DB connection."""
         if self._session_prepared:
