@@ -1,106 +1,59 @@
+# pyzxdb
 
-## Docker and DevOps
+Database backends addon for [PyZX](https://github.com/Quantomatic/pyzx), providing Neo4j, Memgraph, and Apache AGE (PostgreSQL) support for storing and querying ZX-diagrams.
 
-### PostgreSQL + Age
+`pyzxdb` is not published on PyPI. Install it directly from the GitHub repository.
 
-**1. Start the Database**
-To spin up the database using the `age` profile, run:
+## Installation
+
+**Install directly from GitHub (no clone needed):**
 ```bash
-docker compose --profile age up
+pip install git+https://github.com/q-sip/pyZXdb.git
 ```
 
-**2. Inspect the database contents by going to http://localhost:8080/?pgsql=age&username=postgres&db=postgres**
-- password is ``postgres``
-
-
-**3. Stop and Clean Up**
-Because this database setup can leave orphaned containers behind, use the following command to stop services and clean them up:
+To pin a specific tag or commit:
 ```bash
-docker compose down --remove-orphans
+pip install git+https://github.com/q-sip/pyZXdb.git@<tag-or-commit>
 ```
 
----
-
-### Memgraph + Memlab
-
-**1. Start the Database**
-To spin up the database using the `mem` profile, run:
+**Install from a local clone (recommended for development):**
 ```bash
-docker compose --profile mem up
+git clone https://github.com/q-sip/pyZXdb.git
+cd pyZXdb
+pip install -e .
 ```
 
-**2. Inspect the database contents by going to http://localhost:3000**
-First time:
-Manual connect --> New connection --> Memgraph instance
---> Fill field "Host" with ``memgraph``
---> Connect
-
-After first time:
-Click ``Connect now``
-
-**3. Stop and Clean Up**
-Because this database setup can leave orphaned containers behind, use the following command to stop services and clean them up:
-```bash
-docker compose down --remove-orphans
+To use it as a dependency in another project, add this line to its `requirements.txt`:
+```
+pyzxdb @ git+https://github.com/q-sip/pyZXdb.git
 ```
 
----
+## Example
 
-### Memgraph + postgres at the same time
-
-**1. Start the Database**
-To spin up the database using the `all` profile, run:
+See `example.py` for an end-to-end demo that exercises each backend (`vanilla`, `age`, `neo4j`, `memgraph`). It uses `pyzx_db_addon.force_backend(...)` to rebind `pyzx.Graph` so that standard PyZX operations (e.g. `pyzx.generate.cliffordT`, `pyzx.simplify.full_reduce`) run against the selected database. Run it with:
 ```bash
-docker compose --profile all up
+python example.py
 ```
 
-**2. Refer to previous section step 2 for UI access**
-Both adminer and memlab are up, so you can use either or both at the same time.
+## Building the Documentation
 
+The project documentation lives in `q-sip-docs/` and is built with [MkDocs](https://www.mkdocs.org/).
 
-**3. Stop and Clean Up**
-Because this database setup can leave orphaned containers behind, use the following command to stop services and clean them up:
+**1. Install the docs dependencies**
 ```bash
-docker compose down --remove-orphans
+pip install -e ".[docs]"
 ```
 
-
-
-## Pre-commit Hooks
-
-**1. Installation (One-time setup)**
-Ensure your virtual environment is active, then install and configure the pre-commit hooks:
+**2. Serve the documentation locally**
 ```bash
-python -m pip install pre-commit
-pre-commit install
+cd q-sip-docs
+mkdocs serve
 ```
+The site will be available at http://localhost:8000.
 
-**2. Committing Changes**
-Standard `git commit` commands will automatically trigger the hooks. To manually bypass the hooks (e.g., to skip `pylint` or tests temporarily), use the `--no-verify` flag:
+**3. Build a static site**
 ```bash
-git commit --no-verify -m "Your commit message"
+cd q-sip-docs
+mkdocs build
 ```
-
-----
-
-## Mutation Testing with Mutmut
-
-> **Note:** `mutmut` requires a passing test suite before you can begin.
-
-**1. Run Mutation Tests**
-Running `mutmut run` against a large codebase is extremely slow. It is highly recommended to target specific modules instead. For example:
-```bash
-mutmut run paths_to_mutate=pyzx/graph/graph_neo4j.py
-```
-
-**2. Browse Results**
-Once the tests are complete, you can view the killed and survived mutants, along with additional commands, by running:
-```bash
-mutmut browse
-```
-
-**3. Export Statistics**
-To generate a simple JSON file in the mutants folder for an easy overview of your results, use:
-```bash
-mutmut export-cicd-stats
-```
+The rendered HTML will be written to `q-sip-docs/site/`.
